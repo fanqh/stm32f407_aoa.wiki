@@ -13,3 +13,11 @@ After flushing and disabling channel, the code cleared EPDIR bit, this is disast
 This problem is only observed in DMA mode, if DMA is disabled, no such problem. 
 
 FIX: comment out the codes.
+
+## function: USB_StopHost
+
+The function re-enable USB interrupt right before function exits. First, this is the wrong place to do so. Second, although this function stops all channels, it does NOT clear all pending interrupts. So after the global interrupt re-enabled, those out-dated interrupts will trigger hcd channel state machine to work. Left the state machine in unexpected states and possibly reenable the channel.
+
+`USB_EnableGlobalInt(USBx);`
+
+FIX: comment out the codes.
